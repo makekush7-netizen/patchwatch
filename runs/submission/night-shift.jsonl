@@ -75,3 +75,10 @@
 {"at":"2026-12-23T18:08:31.077Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
 {"at":"2026-12-23T18:13:33.395Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
 {"at":"2026-12-23T18:18:35.604Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
+{"at":"2026-12-23T18:23:37.964Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
+{"at":"2026-12-23T18:28:40.648Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
+{"at":"2026-12-23T18:33:43.079Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
+{"at":"2026-12-23T18:38:45.442Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
+{"at":"2026-12-23T18:43:48.06Z","kind":"waiting_for_work","reason":"No additional approved repair manifests"}
+{"at":"2026-12-23T18:58:45.666Z","kind":"wake_gap_detected"}
+{"at":"2026-12-23T18:58:45.673Z","kind":"session_finished","status":"completed_with_clock_gap"}
