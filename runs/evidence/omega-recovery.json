@@ -1,0 +1,10 @@
+{
+  "status": "recovered",
+  "checkpointSavedAt": "2026-12-23T13:08:54.834Z",
+  "interruptedAt": "2026-12-23T13:08:54.874Z",
+  "resumedFinishedAt": "2026-12-23T13:08:57.799Z",
+  "reusedNode": "security",
+  "originalNodeFinishedAt": "2026-12-23T13:08:54.834Z",
+  "nodeRuns": 1,
+  "workflow": "read-only Omega rehearsal"
+}

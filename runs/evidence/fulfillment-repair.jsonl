@@ -1,0 +1,13 @@
+{"at":"2026-12-23T12:53:17.838Z","stage":"workflow_started","commit":"b20a5aabe4a792b1a8655309598aeeb8066f7cee","findingId":"fulfillment-dispatch-type","mode":"live"}
+{"at":"2026-12-23T12:53:17.851Z","stage":"checkpoint_saved","nodes":["input"]}
+{"at":"2026-12-23T12:53:18.128Z","stage":"worktree_ready","commit":"b20a5aabe4a792b1a8655309598aeeb8066f7cee"}
+{"at":"2026-12-23T12:53:18.392Z","stage":"baseline_test_failed_as_expected"}
+{"at":"2026-12-23T12:53:18.393Z","stage":"repair_started","worker":"tirion"}
+{"at":"2026-12-23T12:53:43.125Z","stage":"repair_created","files":["fixtures/fulfillment-app/src/dispatch.ts"]}
+{"at":"2026-12-23T12:53:43.439Z","stage":"original_test_passed"}
+{"at":"2026-12-23T12:53:43.961Z","stage":"sonar_started","commit":"63948ec3c9424e19c143b66695054d64447f049e"}
+{"at":"2026-12-23T12:53:44.317Z","stage":"sonar_returned","commit":"63948ec3c9424e19c143b66695054d64447f049e","analysisId":"","passed":false}
+{"at":"2026-12-23T12:53:44.322Z","stage":"repair_finished","status":"pending_gate","commit":"63948ec3c9424e19c143b66695054d64447f049e"}
+{"at":"2026-12-23T12:53:44.325Z","stage":"checkpoint_saved","nodes":["input","repair"]}
+{"at":"2026-12-23T12:53:44.329Z","stage":"checkpoint_saved","nodes":["input","repair","final"]}
+{"at":"2026-12-23T12:53:44.332Z","stage":"checkpoint_saved","nodes":["input","repair","final"]}
