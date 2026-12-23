@@ -73,6 +73,7 @@ export async function fixFinding(finding: Finding, options: FixOptions): Promise
       "Finding: " + JSON.stringify({ id: finding.id, rule: finding.rule, evidence: finding.evidence, file: finding.file }),
       "Allowed files: " + JSON.stringify(options.allowedFiles),
       "Preserve behavior. Do not modify authentication, permissions, dependencies, or CI.",
+      "Use only file reading and editing tools. Do not run shell commands or tests. The workflow runs the original test after you finish.",
       "Leave changes uncommitted for verification."
     ].join("\n"));
     if (await git(options.worktree, ["rev-parse", "HEAD"]) !== base ||
@@ -102,7 +103,8 @@ export async function fixFinding(finding: Finding, options: FixOptions): Promise
     await options.onStage?.("sonar_started", { commit });
     const gate = await options.verifyCommit(options.worktree, commit);
     await options.onStage?.("sonar_returned", { commit, analysisId: gate.analysisId, passed: gate.passed });
-    if (!gate.passed || !gate.analysisId) return { ...result("failed", "Sonar quality gate did not pass for the proposed commit."), commit, analysisId: gate.analysisId };
+    if (!gate.analysisId) return { ...result("pending_gate", "Sonar has not analyzed this candidate commit."), commit };
+    if (!gate.passed) return { ...result("failed", "Sonar quality gate did not pass for the proposed commit."), commit, analysisId: gate.analysisId };
     if (await git(options.worktree, ["rev-parse", "HEAD"]) !== commit || (await changedFiles(options.worktree)).length)
       return result("human_review", "Worktree changed during verification.");
     if (!options.publish) return { findingId: finding.id, status: "verified", commit, analysisId: gate.analysisId };

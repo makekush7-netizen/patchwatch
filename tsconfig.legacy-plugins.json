@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "rootDir": "./audit-core/src/plugins",
+    "outDir": "./dist/plugins",
+    "rewriteRelativeImportExtensions": true
+  },
+  "include": [],
+  "files": [
+    "audit-core/src/plugins/docs/index.ts",
+    "audit-core/src/plugins/dependencies/index.ts",
+    "audit-core/src/plugins/performance/index.ts"
+  ]
+}

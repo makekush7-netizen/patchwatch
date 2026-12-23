@@ -1,4 +1,4 @@
-// Static fixture only; never execute this application.
+// Scanner test data. Tests copy this text to a temporary checkout for parsing.
 declare const app:any,db:any,cors:any;
 app.get('/admin',()=>{});
 app.use(cors({origin:'*'}));

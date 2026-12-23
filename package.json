@@ -7,8 +7,8 @@
     "node": ">=22.18.0"
   },
   "scripts": {
-    "build": "tsc",
-    "typecheck": "tsc --noEmit",
+    "build": "tsc && tsc -p tsconfig.legacy-plugins.json && node scripts/build-plugin-cli.mjs",
+    "typecheck": "tsc --noEmit && tsc -p tsconfig.legacy-plugins.json --noEmit",
     "test": "npm run build && node --test tests/*.test.mjs",
     "scan:demo": "npm run build && node dist/cli.js fixtures/demo",
     "review:inventory": "npm run build && node dist/review.js fixtures/inventory-app --fixture-tests",

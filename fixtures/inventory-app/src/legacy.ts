@@ -1,4 +1,4 @@
-// Planted security issue for static scanning only.
+// Parse legacy serialized values as data.
 export function evaluateLegacyExpression(expression: string): unknown {
-  return eval(expression);
+  return JSON.parse(expression);
 }

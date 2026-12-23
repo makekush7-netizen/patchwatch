@@ -1,1 +1,0 @@
-export default {autoFixRules:["dependencies/compatible-update"],reviewRules:["dependencies/manual-update"],forbiddenPaths:[".npmrc",".github/**","src/**","tests/**"],maxFilesChanged:2,maxLinesChanged:500,minConfidence:1};

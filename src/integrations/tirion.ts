@@ -13,6 +13,7 @@ export async function runTirion(workspace: string, prompt: string): Promise<unkn
   const { stdout } = await run("tirion", [
     ...modelArguments,
     "--cd", workspace, "--prompt", prompt, "--format", "result-json",
+    "--max-model-requests", "8",
     "--prompt-permission-mode", "fail-on-ask", "--timeout", "300"
   ], { timeout: 315000, maxBuffer: 10 * 1024 * 1024 });
   return JSON.parse(stdout) as unknown;

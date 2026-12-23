@@ -1,12 +1,17 @@
-import {test} from "node:test";import assert from "node:assert/strict";import {mkdtemp,readFile,writeFile,mkdir,rm} from "node:fs/promises";import os from "node:os";import path from "node:path";import {scan} from "../src/plugins/kush-cli.ts";import {detectScope} from "../src/plugins/kush-shared.ts";import type {PluginContext,ScopeId} from "../src/plugins/contract.ts";
+import {test} from "node:test";import assert from "node:assert/strict";import {cp,mkdtemp,readFile,rename,writeFile,mkdir,rm} from "node:fs/promises";import os from "node:os";import path from "node:path";import {scan} from "../src/plugins/kush-cli.ts";import {detectScope} from "../src/plugins/kush-shared.ts";import type {PluginContext,ScopeId} from "../src/plugins/contract.ts";
 import security from "../src/plugins/security/index.ts";import bugs from "../src/plugins/bugs/index.ts";import errorHandling from "../src/plugins/errorHandling/index.ts";
 const plugins=[security,bugs,errorHandling];const fixture=path.resolve("fixtures");
 test("native JS and Python fixture detection, stable IDs, redacted evidence, no target modifications",async()=>{
  const tmp=await mkdtemp(path.join(os.tmpdir(),"nightshift-"));try{
  const expected=JSON.parse(await readFile(path.join(fixture,"expected.json"),"utf8"));
- const before=await Promise.all(["express/server.ts","python/app.py"].map(f=>readFile(path.join(fixture,f),"utf8")));
- for(const p of plugins){const a=await scan(p,fixture,tmp,{semgrep:false});const b=await scan(p,fixture,tmp,{semgrep:false});assert.equal(a.status,"partial");assert.deepEqual(a.findings.map(f=>f.id),b.findings.map(f=>f.id));for(const rule of expected[p.manifest.id])assert.ok(a.findings.some(f=>f.rule===rule),rule);assert.ok(a.findings.some(f=>f.file?.endsWith(".py")));assert.ok(!JSON.stringify(a).includes("SELECT * FROM"));}
- assert.deepEqual(await Promise.all(["express/server.ts","python/app.py"].map(f=>readFile(path.join(fixture,f),"utf8"))),before);
+ const sample=path.join(tmp,"fixture");
+ const work=path.join(tmp,"work");
+ await cp(fixture,sample,{recursive:true});
+ for(const name of ["express/server.ts","python/flask_app.py"])
+   await rename(path.join(sample,name+".fixture"),path.join(sample,name));
+ const before=await Promise.all(["express/server.ts","python/app.py"].map(f=>readFile(path.join(sample,f),"utf8")));
+ for(const p of plugins){const a=await scan(p,sample,work,{semgrep:false});const b=await scan(p,sample,work,{semgrep:false});assert.equal(a.status,"partial");assert.deepEqual(a.findings.map(f=>f.id),b.findings.map(f=>f.id));for(const rule of expected[p.manifest.id])assert.ok(a.findings.some(f=>f.rule===rule),rule);assert.ok(a.findings.some(f=>f.file?.endsWith(".py")));assert.ok(!JSON.stringify(a).includes("SELECT * FROM"));}
+ assert.deepEqual(await Promise.all(["express/server.ts","python/app.py"].map(f=>readFile(path.join(sample,f),"utf8"))),before);
  }finally{await rm(tmp,{recursive:true,force:true});}
 });
 test("external adapters normalize findings and report incomplete scan",async()=>{

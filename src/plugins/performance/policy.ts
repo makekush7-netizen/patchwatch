@@ -1,1 +1,0 @@
-export default {autoFixRules:["performance/nested-loop"],reviewRules:["performance/query-loop","performance/bundle-size","performance/duplicate-function"],forbiddenPaths:["tests/**","**/*.test.*","**/*.bench.*","package*.json",".github/**"],maxFilesChanged:1,maxLinesChanged:80,minConfidence:0.9};

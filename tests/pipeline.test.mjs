@@ -16,8 +16,15 @@ test("triage deduplicates and requires explicit approval and rule allowlist", ()
   assert.equal(result.autoFix.length, 1);
 });
 test("security scanner reports the owned fixture", async () => {
-  const findings = await scanSecurity("fixtures/demo");
-  assert.ok(findings.some(f => f.rule.startsWith("security/")));
+  const repo = await mkdtemp(path.join(tmpdir(), "patchwatch-security-"));
+  try {
+    await writeFile(path.join(repo, "sample.js"), "export const evaluate = input => eval(input);\n");
+    const findings = await scanSecurity(repo);
+    assert.ok(findings.some(f => f.rule === "security/dynamic-evaluation"));
+    assert.equal((await scanSecurity("fixtures/demo")).length, 0);
+  } finally {
+    await rm(repo, { recursive: true, force: true });
+  }
 });
 test("performance scanner accepts a directory", async () => {
   assert.deepEqual(await scanPerformance("fixtures/demo"), []);
