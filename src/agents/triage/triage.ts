@@ -5,9 +5,15 @@ export interface TriagePolicy {
   allowedRules?: ReadonlySet<string>;
 }
 export function triage(findings: Finding[], policy: TriagePolicy = {}) {
-  const unique = [...new Map(findings.map(f => [
-    JSON.stringify([f.type, f.rule, f.file, f.line]), f
-  ])).values()].sort((a, b) => weight[b.severity] * b.confidence - weight[a.severity] * a.confidence);
+  const uniqueByKey = new Map<string, Finding>();
+  for (const f of findings) {
+    const key = JSON.stringify([f.type, f.rule, f.file, f.line]);
+    const existing = uniqueByKey.get(key);
+    if (!existing || weight[f.severity] * f.confidence > weight[existing.severity] * existing.confidence) {
+      uniqueByKey.set(key, f);
+    }
+  }
+  const unique = [...uniqueByKey.values()].sort((a, b) => weight[b.severity] * b.confidence - weight[a.severity] * a.confidence);
   const autoFix: Finding[] = [];
   const humanReview: Finding[] = [];
   for (const f of unique) {
