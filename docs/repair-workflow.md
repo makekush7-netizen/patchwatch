@@ -22,3 +22,10 @@ A passing outcome is retained for human review. The workflow never pushes.
 Restart with the same approval and run directory. A hard-killed process can leave
 an `.active` lock. Confirm the PID in that file has exited before clearing it.
 An interrupted candidate is flagged for inspection without rerunning Tirion.
+
+Start a local queue with `node scripts/repair-queue.mjs`. It creates and prints
+the paths of a private run's queue and evidence directories under `runs/`.
+Place one reviewed JSON approval per job in that queue. Use a new filename
+for a separately approved retry. The worker records results and periods when
+there is no approved work. Its public Sonar observations are separate from
+the exact-commit verdict required to accept a repair.
