@@ -6,7 +6,7 @@ export interface ReviewReport {
   generatedAt: string;
   findings: Finding[];
   tests: "not_run" | "passed" | "failed";
-  sonar: "pending";
+  sonar: "pending" | "failed" | "passed";
 }
 function escapeHtml(value: unknown): string {
   return String(value).replace(/[&<>"']/g, char => ({
@@ -26,7 +26,7 @@ export async function writeReviewReport(directory: string, report: ReviewReport)
   table{border-collapse:collapse;width:100%}td,th{border:1px solid #ccd3df;padding:.7rem;text-align:left;vertical-align:top}
   th{background:#eef2fa}small{color:#475569}</style>
   <h1>Night Shift local review</h1><p>${escapeHtml(report.target)} · ${escapeHtml(report.generatedAt)}</p>
-  <p>Findings: ${report.findings.length} · Tests: ${escapeHtml(report.tests)} · SonarQube: pending</p>
+  <p>Findings: ${report.findings.length} · Tests: ${escapeHtml(report.tests)} · SonarQube: ${escapeHtml(report.sonar)}</p>
   <p>Pull requests are disabled in this local review.</p>
   <table><thead><tr><th>Type</th><th>Severity</th><th>Finding</th><th>Location</th><th>Evidence</th></tr></thead>
   <tbody>${rows}</tbody></table></html>`;
