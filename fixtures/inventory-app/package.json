@@ -1,0 +1,6 @@
+{
+  "name": "night-shift-inventory-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/pricing.test.mjs" }
+}

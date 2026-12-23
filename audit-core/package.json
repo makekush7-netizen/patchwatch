@@ -1,0 +1,21 @@
+{
+  "name": "nightshift-audit",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "test": "node --experimental-strip-types --test tests/*.test.ts",
+    "scan": "node --experimental-strip-types src/plugins/kush-cli.ts",
+    "check": "node node_modules/typescript/bin/tsc --noEmit",
+    "audit": "node --experimental-strip-types src/audit/cli.ts"
+  },
+  "dependencies": {
+    "typescript": "5.7.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.19.1"
+  }
+}

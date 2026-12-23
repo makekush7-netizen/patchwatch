@@ -1,0 +1,1 @@
+{"auditReportVersion":2,"vulnerabilities":{"example-package":{"isDirect":true,"severity":"moderate","fixAvailable":{"name":"example-package","version":"1.0.1","isSemVerMajor":false}}}}

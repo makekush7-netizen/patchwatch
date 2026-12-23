@@ -1,0 +1,23 @@
+{
+  "name": "night-shift-member2",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "scan:demo": "npm run build && node dist/cli.js fixtures/demo",
+    "review:inventory": "npm run build && node dist/review.js fixtures/inventory-app --fixture-tests",
+    "review:fulfillment": "npm run build && node dist/review.js fixtures/fulfillment-app --fixture-tests",
+    "prepare:local": "node scripts/prepare-local-fixes.mjs"
+  },
+  "dependencies": {
+    "@future-agi/omega-core": "1.5.0",
+    "@types/node": "^22.19.1",
+    "typescript": "^5.9.3"
+  }
+}

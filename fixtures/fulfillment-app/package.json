@@ -1,0 +1,6 @@
+{
+  "name": "night-shift-fulfillment-fixture",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test tests/dispatch.test.mjs" }
+}

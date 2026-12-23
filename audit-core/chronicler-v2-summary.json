@@ -1,0 +1,223 @@
+{
+  "schema": "nightshift.audit.v2",
+  "project": "Chronicler",
+  "runId": "ce223c74-d3da-48a0-bb8b-acc6c7bba3b1",
+  "tools": [
+    {
+      "name": "git",
+      "available": true
+    },
+    {
+      "name": "python",
+      "available": true
+    },
+    {
+      "name": "semgrep",
+      "available": false
+    },
+    {
+      "name": "gitleaks",
+      "available": false
+    },
+    {
+      "name": "osv-scanner",
+      "available": false
+    },
+    {
+      "name": "ruff",
+      "available": false
+    },
+    {
+      "name": "typescript",
+      "available": true
+    },
+    {
+      "name": "npm",
+      "available": true
+    },
+    {
+      "name": "sonar",
+      "available": false
+    }
+  ],
+  "execution": [
+    {
+      "id": "frontend:build",
+      "kind": "build",
+      "state": "passed",
+      "durationMs": 9860,
+      "mode": "installed-copy",
+      "reason": "Approved task exited successfully in a disposable copy with existing dependencies.",
+      "exitCode": 0,
+      "bundles": [
+        {
+          "file": "frontend/dist/assets/world.offscreen-CgpwPkab.js",
+          "bytes": 1447258
+        },
+        {
+          "file": "frontend/dist/assets/Dice-C0QHLzO-.js",
+          "bytes": 678360
+        },
+        {
+          "file": "frontend/dist/assets/world.onscreen-C-Nars8z.js",
+          "bytes": 384298
+        },
+        {
+          "file": "frontend/dist/assets/index-D3dZdA84.js",
+          "bytes": 260164
+        },
+        {
+          "file": "frontend/dist/assets/dice-box.es-B_d2eDxr.js",
+          "bytes": 197541
+        },
+        {
+          "file": "frontend/dist/assets/world.none-0pFxYUCV.js",
+          "bytes": 2537
+        }
+      ]
+    },
+    {
+      "id": ".:build",
+      "kind": "build",
+      "state": "blocked",
+      "mode": "none",
+      "durationMs": 0,
+      "reason": "Task execution not approved."
+    },
+    {
+      "id": ".:test:combat",
+      "kind": "test",
+      "state": "passed",
+      "durationMs": 9573,
+      "mode": "installed-copy",
+      "reason": "Approved task exited successfully in a disposable copy with existing dependencies.",
+      "exitCode": 0,
+      "cases": 10
+    },
+    {
+      "id": ".:test:agents",
+      "kind": "test",
+      "state": "blocked",
+      "mode": "none",
+      "durationMs": 0,
+      "reason": "Task execution not approved."
+    },
+    {
+      "id": ".:test:mcp",
+      "kind": "test",
+      "state": "blocked",
+      "mode": "none",
+      "durationMs": 0,
+      "reason": "Task execution not approved."
+    },
+    {
+      "id": ".:test:voice",
+      "kind": "test",
+      "state": "blocked",
+      "mode": "none",
+      "durationMs": 0,
+      "reason": "Task execution not approved."
+    }
+  ],
+  "scopes": [
+    {
+      "scope": "secrets",
+      "status": "partial",
+      "findings": 3,
+      "limitations": [
+        "Some working-tree files exceeded the per-file size limit.",
+        "Gitleaks unavailable; native credential patterns only."
+      ],
+      "durationMs": 742
+    },
+    {
+      "scope": "security",
+      "status": "partial",
+      "findings": 0,
+      "limitations": [
+        "Semgrep unavailable or failed; native detector results only.",
+        "Sonar not connected; Sonar coverage omitted."
+      ],
+      "durationMs": 223
+    },
+    {
+      "scope": "bugs",
+      "status": "partial",
+      "findings": 0,
+      "limitations": [
+        "Semgrep unavailable or failed; native detector results only.",
+        "Sonar not connected; Sonar coverage omitted.",
+        "Only approved test subset executed; behavior coverage incomplete."
+      ],
+      "durationMs": 155
+    },
+    {
+      "scope": "build",
+      "status": "partial",
+      "findings": 0,
+      "limitations": [
+        "Some tasks remain unverified, or used installed dependencies instead of a clean install."
+      ],
+      "durationMs": 0
+    },
+    {
+      "scope": "tests",
+      "status": "partial",
+      "findings": 1,
+      "limitations": [
+        "Some tasks remain unverified, or used installed dependencies instead of a clean install.",
+        "Passing named tests do not establish coverage of main user flows."
+      ],
+      "durationMs": 1
+    },
+    {
+      "scope": "dependencies",
+      "status": "blocked",
+      "findings": 0,
+      "limitations": [
+        "Advisory lookup disabled; lockfile inventory only.",
+        "Inventory: 2 lockfile(s), 413 npm lock entries, 0 verified advisory lookup(s)."
+      ],
+      "durationMs": 2
+    },
+    {
+      "scope": "errorHandling",
+      "status": "partial",
+      "findings": 22,
+      "limitations": [
+        "Semgrep unavailable or failed; native detector results only."
+      ],
+      "durationMs": 161
+    },
+    {
+      "scope": "performance",
+      "status": "partial",
+      "findings": 3,
+      "limitations": [
+        "No runtime benchmark was executed; static patterns are review hints."
+      ],
+      "durationMs": 77
+    },
+    {
+      "scope": "docs",
+      "status": "completed",
+      "findings": 1,
+      "limitations": [],
+      "durationMs": 38
+    }
+  ],
+  "totals": {
+    "findings": 30,
+    "byStatus": {
+      "completed": 1,
+      "partial": 7,
+      "blocked": 1,
+      "failed": 0,
+      "not-applicable": 0
+    },
+    "review": 30,
+    "autoFixEligible": 0
+  },
+  "targetUnchanged": true,
+  "releaseGate": "unverified"
+}

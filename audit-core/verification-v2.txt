@@ -1,0 +1,12 @@
+NightShift Audit Core v2: verification (2026-12-21 IST)
+- Strict TypeScript check: PASS
+- Regression suites: 7 passed, 0 failed
+- npm ci --offline --ignore-scripts with independently populated cache: PASS (3 packages)
+- Contract SHA-256: 053666F1A3B5083C56119740558BADE3EE19B7BF5A28E909EE934A9C7C66AD20 (original unchanged)
+- Chronicler frontend build: PASS, six JS artifacts, two over 500 kB
+- Chronicler combat test: PASS, ten cases
+- Secret candidates after image-token false-positive filter: three; no secret values in output
+- Dependency inventory: two lockfiles, 413 npm lock entries; advisory checks BLOCKED
+- Git HEAD/status unchanged
+- Semgrep/Gitleaks/OSV/Sonar CLI integrations not exercised live
+- Omega/Tirion shared gate and crash-recovery not tested

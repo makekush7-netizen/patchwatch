@@ -1,0 +1,28 @@
+
+> night-shift-member2@0.1.0 test
+> npm run build && node --test tests/*.test.mjs
+
+
+> night-shift-member2@0.1.0 build
+> tsc
+
+✔ gate lookup uses the analysis ID from the completed task (65.904292ms)
+✔ failed gate blocks publication in a local worktree (1114.593417ms)
+✔ triage deduplicates and requires explicit approval and rule allowlist (2.270875ms)
+✔ security scanner reports the owned fixture (48.938625ms)
+✔ performance scanner accepts a directory (5.121375ms)
+✔ bug and performance scanners detect local fixture issues (3904.288041ms)
+✔ unapproved fixes stop before invoking external tools (0.61775ms)
+✔ report escapes finding text and records pending Sonar (37.902167ms)
+{"before":47.80141599999999,"after":1.7237499999999955,"gain":96.39393527589225,"threshold":10}
+✔ performance fixture and verifier (1763.480458ms)
+✔ dependencies fixture and verifier (21.254833ms)
+✔ docs fixture and verifier (34.857083ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 11
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 4634.660083

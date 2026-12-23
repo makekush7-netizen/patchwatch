@@ -1,0 +1,2 @@
+import type { PluginPolicy } from "../contract.ts";
+export const policy:PluginPolicy={autoFixRules:[],reviewRules:["security/eval","security/shell-execution","security/sql-construction","security/wildcard-cors","security/admin-auth-review"],forbiddenPaths:["**/.env*","**/package-lock.json","**/yarn.lock","**/pnpm-lock.yaml","**/.git/**","**/tests/**","**/*.test.*","**/*.spec.*"],maxFilesChanged:1,maxLinesChanged:10,minConfidence:.95};

@@ -1,0 +1,2 @@
+import type { PluginPolicy } from "../contract.ts";
+export const policy:PluginPolicy={autoFixRules:["bugs/debugger-statement"],reviewRules:["bugs/self-comparison","bugs/mutable-default","bugs/syntax-error"],forbiddenPaths:["**/.env*","**/package-lock.json","**/yarn.lock","**/pnpm-lock.yaml","**/.git/**","**/tests/**","**/*.test.*","**/*.spec.*"],maxFilesChanged:1,maxLinesChanged:10,minConfidence:.95};

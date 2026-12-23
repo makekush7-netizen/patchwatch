@@ -1,0 +1,11 @@
+import secrets from "../plugins/secrets/index.ts";
+import security from "../plugins/security/index.ts";
+import bugs from "../plugins/bugs/index.ts";
+import build from "../plugins/build/index.ts";
+import tests from "../plugins/tests/index.ts";
+import dependencies from "../plugins/dependencies/index.ts";
+import errorHandling from "../plugins/errorHandling/index.ts";
+import performance from "../plugins/performance/index.ts";
+import docs from "../plugins/docs/index.ts";
+import type {Plugin} from "../plugins/contract.ts";
+export const plugins:Plugin[]=[secrets,security,bugs,build,tests,dependencies,errorHandling,performance,docs];

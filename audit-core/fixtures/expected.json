@@ -1,0 +1,18 @@
+{
+  "security": [
+    "security/admin-auth-review",
+    "security/wildcard-cors",
+    "security/sql-construction",
+    "security/eval"
+  ],
+  "bugs": [
+    "bugs/debugger-statement",
+    "bugs/self-comparison",
+    "bugs/mutable-default"
+  ],
+  "errorHandling": [
+    "errorHandling/unguarded-json-parse",
+    "errorHandling/empty-catch",
+    "errorHandling/bare-except"
+  ]
+}

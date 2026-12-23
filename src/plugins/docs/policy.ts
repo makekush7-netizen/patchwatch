@@ -1,0 +1,1 @@
+export default {autoFixRules:["docs/missing-readme","docs/missing-env-example","docs/run-instructions"],reviewRules:[],forbiddenPaths:[".git/**",".env","package*.json","**/*.lock"],maxFilesChanged:1,maxLinesChanged:100,minConfidence:1};

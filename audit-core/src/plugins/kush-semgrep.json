@@ -1,0 +1,66 @@
+{
+  "rules": [
+    {
+      "id": "nightshift.dynamic-eval",
+      "languages": [
+        "javascript",
+        "typescript",
+        "python"
+      ],
+      "message": "Dynamic evaluation requires review",
+      "severity": "ERROR",
+      "pattern": "eval(...)",
+      "metadata": {
+        "nightshift_scope": "security"
+      }
+    },
+    {
+      "id": "nightshift.go-shell",
+      "languages": [
+        "go"
+      ],
+      "message": "Command construction requires review",
+      "severity": "WARNING",
+      "pattern": "exec.Command(...)",
+      "metadata": {
+        "nightshift_scope": "security"
+      }
+    },
+    {
+      "id": "nightshift.java-runtime-exec",
+      "languages": [
+        "java"
+      ],
+      "message": "Command execution requires review",
+      "severity": "WARNING",
+      "pattern": "Runtime.getRuntime().exec(...)",
+      "metadata": {
+        "nightshift_scope": "security"
+      }
+    },
+    {
+      "id": "nightshift.python-mutable-default",
+      "languages": [
+        "python"
+      ],
+      "message": "Mutable list default",
+      "severity": "WARNING",
+      "pattern": "def $F(..., $ARG=[], ...): ...",
+      "metadata": {
+        "nightshift_scope": "bugs"
+      }
+    },
+    {
+      "id": "nightshift.python-bare-except",
+      "languages": [
+        "python"
+      ],
+      "message": "Bare except requires review",
+      "severity": "WARNING",
+      "pattern": "try: ...\nexcept: ...",
+      "metadata": {
+        "nightshift_scope": "errorHandling"
+      }
+    }
+  ]
+}
