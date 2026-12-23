@@ -49,7 +49,7 @@ export async function fixFinding(finding: Finding, options: FixOptions): Promise
       cwd: options.worktree, timeout: 180000, maxBuffer: 5 * 1024 * 1024,
       env: options.requireFailingNodeTest ? {
         PATH: process.env.PATH, SystemRoot: process.env.SystemRoot,
-        TEMP: process.env.TEMP, TMP: process.env.TMP, CI: "true",
+        CI: "true",
       } : process.env,
     };
     if (options.requireFailingNodeTest) {

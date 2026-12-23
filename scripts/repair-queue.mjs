@@ -1,20 +1,30 @@
-import { appendFile, mkdir, open, readFile, readdir, rename, rm, writeFile } from "node:fs/promises";
-import { resolve, join } from "node:path";
+import { appendFile, mkdir, open, readFile, readdir, realpath, rename, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
 import { performance } from "node:perf_hooks";
 import { setTimeout as delay } from "node:timers/promises";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { runRepair } from "./repair-workflow.mjs";
 
 const { values } = parseArgs({ options: {
-  queue: { type: "string" }, output: { type: "string" },
+  "run-id": { type: "string" },
   seconds: { type: "string", default: "21600" },
 } });
 const duration = Number(values.seconds);
-if (!values.queue || !values.output || !Number.isSafeInteger(duration) || duration < 1 || duration > 86400)
-  throw new Error("Specify --queue, --output, and optionally --seconds (1–86400).");
-const queue = resolve(values.queue);
-const output = resolve(values.output);
-await mkdir(output, { recursive: true, mode: 0o700 });
+const runId = values["run-id"];
+if (typeof runId !== "string" || !/^[a-zA-Z0-9_-]{1,48}$/.test(runId) ||
+    !Number.isSafeInteger(duration) || duration < 1 || duration > 86400)
+  throw new Error("Specify --run-id with letters, numbers, dashes or underscores and optionally --seconds (1–86400).");
+const root = fileURLToPath(new URL("../runs", import.meta.url));
+await mkdir(root, { recursive: true, mode: 0o700 });
+const physicalRoot = await realpath(root);
+const directory = join(physicalRoot, runId);
+const queue = join(directory, "queue");
+const output = join(directory, "evidence");
+for (const folder of [directory, queue, output]) {
+  await mkdir(folder, { recursive: true, mode: 0o700 });
+  if (await realpath(folder) !== folder) throw new Error("Run directories must not use symbolic links.");
+}
 const lockPath = join(output, ".queue-active");
 const lock = await open(lockPath, "wx", 0o600);
 await lock.writeFile(String(process.pid));
