@@ -19,3 +19,10 @@ Use Node.js 22.18 or newer and Git. Run `npm ci`, then `npm run build`.
 
 - [Approved repair and local queue guide](docs/repair-workflow.md)
 - [Scanner and test guide](docs/agent-guide.md)
+
+## Submission evidence
+
+- [Timestamped run snapshot](runs/submission/night-shift.jsonl)
+- [Morning report and run limitations](runs/submission/morning-report.md)
+
+AI tools beyond Tirion: Codex for integration, tests and preparation; Azure Kimi-K3.1-Pro for repair inference; Cartesia for the ARIA demo voice.
