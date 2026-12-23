@@ -14,7 +14,9 @@ export interface Finding {
 }
 export interface FixResult {
   findingId: string;
-  status: "pr_opened" | "failed" | "human_review";
+  status: "pr_opened" | "verified" | "failed" | "human_review";
   prUrl?: string;
   reason?: string;
+  commit?: string;
+  analysisId?: string;
 }
